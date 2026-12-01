@@ -10,8 +10,15 @@ services:
       - "8080:80"
     depends_on:
       - php
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-network"
+      - "traefik.http.routers.task-manager.rule=Host(`fftasks.ddns.net`)"
+      - "traefik.http.routers.task-manager.entrypoints=web"
+      - "traefik.http.services.task-manager.loadbalancer.server.port=80"
     networks:
       - symfony_net
+      - traefik-network
 
   php:
     build:
@@ -62,6 +69,8 @@ services:
 networks:
   symfony_net:
     driver: bridge
+  traefik-network:
+    external: true
 
 volumes:
   symfony_db_data:
