@@ -6,8 +6,6 @@ services:
       target: nginx
     container_name: symfony_nginx
     restart: unless-stopped
-    ports:
-      - "8080:80"
     depends_on:
       - php
     labels:
