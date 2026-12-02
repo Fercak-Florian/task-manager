@@ -3,33 +3,6 @@
 {% block title %}Tâche : {{ task.title }}{% endblock %}
 
 {% block body %}
-{#    <h1>Tâche : {{ task.title }}</h1>#}
-
-{#    <table class="table">#}
-{#        <tbody>#}
-{#            <tr>#}
-{#                <th>Id</th>#}
-{#                <td>{{ task.id }}</td>#}
-{#            </tr>#}
-{#            <tr>#}
-{#                <th>Title</th>#}
-{#                <td>{{ task.title }}</td>#}
-{#            </tr>#}
-{#            <tr>#}
-{#                <th>Détails</th>#}
-{#                <td>{{ task.details }}</td>#}
-{#            </tr>#}
-{#            <tr>#}
-{#                <th>Priorité</th>#}
-{#                <td>{{ task.priority.label }}</td>#}
-{#            </tr>#}
-{#        </tbody>#}
-{#    </table>#}
-
-{#    <a href="{{ path('app_task_index', {keyWord, sortMode}) }}" class="btn btn-primary">Liste des tâches</a>#}
-{#    <a href="{{ path('app_task_edit', {'id': task.id, keyWord, sortMode}) }}" class="btn btn-primary">Modifier</a>#}
-
-{#    {{ include('task/_delete_form.html.twig') }}#}
     <div class="border rounded bg-light p-2">
         <div class="border rounded m-2">
             <a href="{{ path('app_task_index', {keyWord, sortMode}) }}" class="btn btn-primary m-2">Retour</a>
@@ -76,7 +49,6 @@
                 <div class="border rounded bg-white p-2" id="createdAt">{{ task.createdAt|date('d/m/Y H:i') }}</div>
             </div>
         </div>
-
         <div class="d-flex m-2">
             <div class="me-3">
                 <a href="{{ path('app_task_edit', {'id': task.id, keyWord, sortMode}) }}" class="btn btn-primary">Modifier</a>
@@ -84,7 +56,5 @@
 
             {{ include('task/_delete_form.html.twig') }}
         </div>
-
     </div>
-
 {% endblock %}

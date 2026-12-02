@@ -20,17 +20,29 @@ class TaskType extends AbstractType
     {
         $builder
             ->add('title', TextType::class, [
-                'label' => 'Titre'
+                'label' => 'Titre',
+                'label_attr' => [
+                    'class' => 'small fw-medium'
+                ]
             ])
             ->add('details', TextareaType::class, [
-                'label' => 'Details'
+                'label' => 'Details',
+                'label_attr' => [
+                    'class' => 'small fw-medium'
+                ]
             ])
             ->add('deadline', DateType::class, [
-                'label' => 'Date limite'
+                'label' => 'Date limite',
+                'label_attr' => [
+                    'class' => 'small fw-medium'
+                ]
             ])
             ->add('priority', EnumType::class, [
                 'class' => TaskPriority::class,
                 'label' => 'Priorité',
+                'label_attr' => [
+                    'class' => 'small fw-medium'
+                ],
                 'choice_label' => fn(TaskPriority $priority) => $priority->getLabel(),
             ])
             ->add('save', SubmitType::class, [
