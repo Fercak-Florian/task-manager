@@ -96,7 +96,7 @@
             <tr id="todo-task-{{ task.id }}">
                 <td>{{ task.id }}</td>
                 <td>{{ task.title }}</td>
-                <td>{{ task.details }}</td>
+                <td class="text-secondary">{{ task.details }}</td>
                 <td>
                     {% set label = task.priority.label %}
 
@@ -198,7 +198,7 @@
                 class="text-decoration-line-through">
                 <td>{{ task.id }}</td>
                 <td>{{ task.title }}</td>
-                <td>{{ task.details }}</td>
+                <td class="text-secondary">{{ task.details }}</td>
                 <td>
                     {% set label = task.priority.label %}
 
