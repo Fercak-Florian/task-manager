@@ -110,8 +110,8 @@
                         <span class="badge bg-secondary w-100">Inconnue</span>
                     {% endif %}
                 </td>
-                <td>{{ task.createdAt|date('d/m/Y H:i') }}</td>
-                <td>{{ task.deadline|date('d/m/Y H:i') }}</td>
+                <td>{{ task.createdAt|date('d/m/Y') }}</td>
+                <td>{{ task.deadline|date('d/m/Y') }}</td>
                 <td>
                     <a href="{{ path('app_task_show', {'id': task.id, 'keyWord': keyWord, 'sortMode': sortMode.value}) }}"
                        class="text-decoration-none me-4"
@@ -212,8 +212,8 @@
                         <span class="badge bg-secondary">Inconnue</span>
                     {% endif %}
                 </td>
-                <td>{{ task.createdAt|date('d/m/Y H:i') }}</td>
-                <td>{{ task.deadline|date('d/m/Y H:i') }}</td>
+                <td>{{ task.createdAt|date('d/m/Y') }}</td>
+                <td>{{ task.deadline|date('d/m/Y') }}</td>
                 <td>
                     <a role="link" aria-disabled="true">Voir</a>
                     <a role="link" aria-disabled="true">Modifier</a>
