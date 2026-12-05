@@ -54,13 +54,13 @@
 
     {#   Not completed tasks #}
     <h2>A faire</h2>
-    <table class="table">
+    <table class="table table-hover">
         <thead>
         <tr>
             <th>Id</th>
-            <th>Titre</th>
-            <th>Details</th>
-            <th>Priorité
+            <th class="text-center align-middle">Titre</th>
+            <th class="text-center align-middle">Details</th>
+            <th class="text-center">Priorité
                 <button
                     type="button"
                     class="btn btn-outline-secondary btn-sm"
@@ -68,7 +68,7 @@
                     data-live-action-param="sortByPriority">
                     ⇅
                 </button></th>
-            <th>Date de creation
+            <th class="text-center">Date de creation
                 <button
                         type="button"
                         class="btn btn-outline-secondary btn-sm"
@@ -77,7 +77,7 @@
                     ⇅
                 </button>
             </th>
-            <th>Date limite
+            <th class="text-center">Date limite
                 <button
                         type="button"
                         class="btn btn-outline-secondary btn-sm"
@@ -86,9 +86,9 @@
                     ⇅
                 </button>
             </th>
-            <th>Actions</th>
-            <th>Terminer</th>
-            <th>Jours de retard</th>
+            <th class="text-center align-middle">Actions</th>
+            <th class="text-center align-middle">Terminer</th>
+            <th class="text-center align-middle">Jours de retard</th>
         </tr>
         </thead>
         <tbody>
@@ -96,7 +96,7 @@
             <tr id="todo-task-{{ task.id }}">
                 <td>{{ task.id }}</td>
                 <td>{{ task.title }}</td>
-                <td>{{ task.details }}</td>
+                <td class="text-secondary">{{ task.details }}</td>
                 <td>
                     {% set label = task.priority.label %}
 
@@ -110,8 +110,8 @@
                         <span class="badge bg-secondary w-100">Inconnue</span>
                     {% endif %}
                 </td>
-                <td>{{ task.createdAt|date('d/m/Y H:i') }}</td>
-                <td>{{ task.deadline|date('d/m/Y H:i') }}</td>
+                <td class="text-center">{{ task.createdAt|date('d/m/Y') }}</td>
+                <td class="text-center">{{ task.deadline|date('d/m/Y') }}</td>
                 <td>
                     <a href="{{ path('app_task_show', {'id': task.id, 'keyWord': keyWord, 'sortMode': sortMode.value}) }}"
                        class="text-decoration-none me-4"
@@ -153,7 +153,7 @@
                         </button>
                     </form>
                 </td>
-                <td>
+                <td class="text-center align-middle">
                     <input
                         type="checkbox"
                         data-action="change->live#action"
@@ -162,7 +162,7 @@
                         {% if task.completed %}checked{% endif %}
                     >
                 </td>
-                <td>
+                <td class="text-center">
                     {% if task.getDaysLate === 0 %}
                         aucun
                     {% else %}
@@ -179,7 +179,7 @@
     </table>
     {#   Completed tasks #}
     <h2>Terminées</h2>
-    <table class="table">
+    <table class="table table-hover">
         <thead>
         <tr>
             <th>Id</th>
@@ -198,7 +198,7 @@
                 class="text-decoration-line-through">
                 <td>{{ task.id }}</td>
                 <td>{{ task.title }}</td>
-                <td>{{ task.details }}</td>
+                <td class="text-secondary">{{ task.details }}</td>
                 <td>
                     {% set label = task.priority.label %}
 
@@ -212,8 +212,8 @@
                         <span class="badge bg-secondary">Inconnue</span>
                     {% endif %}
                 </td>
-                <td>{{ task.createdAt|date('d/m/Y H:i') }}</td>
-                <td>{{ task.deadline|date('d/m/Y H:i') }}</td>
+                <td>{{ task.createdAt|date('d/m/Y') }}</td>
+                <td>{{ task.deadline|date('d/m/Y') }}</td>
                 <td>
                     <a role="link" aria-disabled="true">Voir</a>
                     <a role="link" aria-disabled="true">Modifier</a>
