@@ -137,4 +137,48 @@ final class TaskList extends AbstractController
 
         $this->addFlash('success', $task->isCompleted() ? 'Tâche complétée !' : 'Tâche rouverte.');
     }
+
+    public function getNumberOfCompletedTasks(): int
+    {
+        $currentUser = $this->security->getUser();
+
+        if (!$currentUser instanceof User) {
+            return 0;
+        }
+
+        return $this->taskRepository->countUserCompletedTasks($currentUser);
+    }
+
+    public function getNumberOfNotCompletedTasks(): int
+    {
+        $currentUser = $this->security->getUser();
+
+        if (!$currentUser instanceof User) {
+            return 0;
+        }
+
+        return $this->taskRepository->countUserNotCompletedTasks($currentUser);
+    }
+
+    public function getNumberOfOverdueTasks (): int
+    {
+        $currentUser = $this->security->getUser();
+
+        if (!$currentUser instanceof User) {
+            return 0;
+        }
+
+        return $this->taskRepository->countUserOverdueTasks($currentUser);
+    }
+
+    public function getNumberOfTasks(): int
+    {
+        $currentUser = $this->security->getUser();
+
+        if (!$currentUser instanceof User) {
+            return 0;
+        }
+
+        return $this->taskRepository->countUserTasks($currentUser);
+    }
 }
