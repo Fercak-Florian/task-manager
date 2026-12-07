@@ -104,4 +104,53 @@ class TaskRepository extends ServiceEntityRepository
             ->getOneOrNullResult()
             ;
     }
+
+    public function countUserCompletedTasks(User $user): int
+    {
+        return $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.user = :user')
+            ->andWhere('t.completed = :completed')
+            ->setParameter('user', $user)
+            ->setParameter('completed', true)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countUserNotCompletedTasks(User $user): int
+    {
+        return $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.user = :user')
+            ->andWhere('t.completed = :completed')
+            ->setParameter('user', $user)
+            ->setParameter('completed', false)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countUserOverdueTasks(User $user): int
+    {
+        $today = new \DateTimeImmutable()->setTime(0,0,0);
+        return $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.user = :user')
+            ->andWhere('t.deadline < :today')
+            ->andWhere('t.completed = :completed')
+            ->setParameter('user', $user)
+            ->setParameter('today', $today)
+            ->setParameter('completed', false)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countUserTasks(User $user): int
+    {
+        return $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }
