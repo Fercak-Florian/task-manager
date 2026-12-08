@@ -290,10 +290,25 @@
         <div class="border rounded-4 p-3 bg-light">
             <div class="d-flex justify-content-between">
                 <h4 class="fw-semibold">Mes tâches</h4>
-                <button>+</button>
+                <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}"
+                   class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="22"
+                         height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+                </a>
             </div>
             <div class="mx-3">
-                <div class="position-relative">
+                <div class="position-relative my-2">
                     <label for="task-search" class="visually-hidden">
                         Rechercher une tâche...
                     </label>
@@ -328,7 +343,7 @@
                     <button>En retard</button>
                     <button>Terminées</button>
                 </div>
-                <div>
+                <div class="my-3">
                     x tâches à faire
                 </div>
                 <div>
