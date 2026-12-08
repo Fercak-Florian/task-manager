@@ -220,53 +220,67 @@
         </tbody>
     </table>
     {#   Completed tasks #}
-    <h2>Terminées</h2>
-    <table class="table table-hover">
-        <thead>
-        <tr>
-            <th>Id</th>
-            <th>Titre</th>
-            <th>Details</th>
-            <th>Priorité</th>
-            <th>Date de creation</th>
-            <th>Date limite</th>
-            <th>Actions</th>
-            <th>Terminer</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for task in this.completedTasks %}
-            <tr id="completed-task-{{ task.id }}"
-                class="text-decoration-line-through">
-                <td>{{ task.id }}</td>
-                <td>{{ task.title }}</td>
-                <td class="text-secondary">{{ task.details }}</td>
-                <td>
-                    {{ component('Badge', { label: task.priority.label }) }}
-                </td>
-                <td>{{ task.createdAt|date('d/m/Y') }}</td>
-                <td>{{ task.deadline|date('d/m/Y') }}</td>
-                <td>
-                    <a role="link" aria-disabled="true">Voir</a>
-                    <a role="link" aria-disabled="true">Modifier</a>
-                </td>
-                <td>
-                    <input
-                        type="checkbox"
-                        data-action="change->live#action"
-                        data-live-action-param="toggleCompletedStatus"
-                        data-live-id-param="{{ task.id }}"
-                        {% if task.completed %}checked{% endif %}
-                    >
-                </td>
-            </tr>
-        {% else %}
+    <div class="border rounded p-3" data-controller="task-visibility">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>Tâches Terminées</h4>
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    data-action="click->task-visibility#toggle"
+                    data-task-visibility-target="buttonText"
+            >
+                Masquer
+            </button>
+        </div>
+
+        <table class="table table-hover"
+               data-task-visibility-target="table">
+            <thead>
             <tr>
-                <td colspan="3">Aucune tache trouvée</td>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Details</th>
+                <th>Priorité</th>
+                <th>Date de creation</th>
+                <th>Date limite</th>
+                <th>Actions</th>
+                <th>Terminer</th>
             </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for task in this.completedTasks %}
+                <tr id="completed-task-{{ task.id }}"
+                    class="text-decoration-line-through">
+                    <td>{{ task.id }}</td>
+                    <td>{{ task.title }}</td>
+                    <td class="text-secondary">{{ task.details }}</td>
+                    <td>
+                        {{ component('Badge', { label: task.priority.label }) }}
+                    </td>
+                    <td>{{ task.createdAt|date('d/m/Y') }}</td>
+                    <td>{{ task.deadline|date('d/m/Y') }}</td>
+                    <td>
+                        <a role="link" aria-disabled="true">Voir</a>
+                        <a role="link" aria-disabled="true">Modifier</a>
+                    </td>
+                    <td>
+                        <input
+                            type="checkbox"
+                            data-action="change->live#action"
+                            data-live-action-param="toggleCompletedStatus"
+                            data-live-id-param="{{ task.id }}"
+                            {% if task.completed %}checked{% endif %}
+                        >
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Aucune tache trouvée</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
     <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}">Nouvelle tache</a>
 </div>
 
