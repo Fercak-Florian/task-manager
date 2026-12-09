@@ -6,7 +6,10 @@ on:
   pull_request:
     branches:
       - main
-
-steps:
-  - name: Afficher un message
-    run: echo "Bienvenue dans GitHub Actions"
+      
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher un message
+        run: echo "Bienvenue dans GitHub Actions"
