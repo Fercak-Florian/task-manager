@@ -1,6 +1,6 @@
 <div{{ attributes }}>
     {# Affichage laptop   #}
-    <div class="d-none d-lg-block">
+    <div class="container d-none d-lg-block">
         <h1>Liste des taches</h1>
         {# Affichage des erreurs flash #}
         <div class="toast-container position-fixed top-0 end-0 m-3">
@@ -286,7 +286,7 @@
         <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}">Nouvelle tache</a>
     </div>
     {# Affichage mobile   #}
-    <div class="d-lg-none">
+    <div class="d-lg-none container-fluid px-0">
         <div class="border rounded-4 p-3 bg-light">
             <div class="d-flex justify-content-between">
                 <h4 class="fw-semibold">Mes tâches</h4>
