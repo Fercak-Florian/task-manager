@@ -95,6 +95,7 @@ final class TaskList extends AbstractController
     {
         $this->keyWord = '';
         $this->sortMode = TaskSortMode::CREATED_ASC;
+        $this->isLate = false;
     }
 
     public function getTasksByCriteria(): array
