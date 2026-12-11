@@ -3,7 +3,7 @@
     <div class="container d-none d-lg-block">
         <h1>Liste des taches</h1>
         {# Affichage des erreurs flash #}
-        {{ component('Notifications') }}
+        {% include 'components/_notifications.html.twig' %}
         <div class="row g-3 align-items-center">
             <div class="col-auto">
                 <label for="search-bar" class="col-form-label">Rechercher</label>
@@ -37,11 +37,11 @@
         } only %}
 
         {#   Not completed tasks #}
-        {{ component('Table', {
+        {% include 'components/task_list/desktop/_table.html.twig' with {
             tasksByCriteria: this.tasksByCriteria,
             keyWord: this.keyWord,
             sortMode: this.sortMode,
-        }) }}
+        } only %}
 
         {#   Completed tasks #}
         <div class="border rounded p-3" data-controller="task-visibility">
