@@ -29,12 +29,12 @@
         </div>
 
         {# Short summary #}
-        {{ component('Summary', {
+        {% include 'components/task_list/desktop/_summary.html.twig' with {
             numberOfNotCompletedTasks: this.numberOfNotCompletedTasks,
             numberOfOverdueTasks: this.numberOfOverdueTasks,
             numberOfCompletedTasks: this.numberOfCompletedTasks,
             numberOfTasks: this.numberOfTasks,
-        }) }}
+        } only %}
 
         {#   Not completed tasks #}
         {{ component('Table', {
