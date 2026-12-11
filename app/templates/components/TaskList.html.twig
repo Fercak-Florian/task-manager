@@ -131,16 +131,7 @@
             </div>
             <div class="mx-3">
                 {% include 'components/task_list/mobile/_search_bar.html.twig' %}
-                <div>
-                    <button class="btn btn-primary rounded-5 me-2 fw-semibold"
-                            data-action="live#action" data-live-action-param="resetFilters">Toutes</button>
-                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold">En cours</button>
-                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold"
-                            data-action="live#action" data-live-action-param="getOverdueTasks">
-                        En retard
-                    </button>
-                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold">Terminées</button>
-                </div>
+                {% include 'components/task_list/mobile/_filters.html.twig' %}
                 <div class="my-3 fw-semibold">
                     {{ this.numberOfNotCompletedTasks }} tâches à faire
                 </div>
