@@ -285,7 +285,7 @@
 
         <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}">Nouvelle tache</a>
     </div>
-    {# Affichage mobile   #}
+    {# Affichage mobile #}
     <div class="d-lg-none container-fluid px-0">
         <div class="border rounded-4 p-3 bg-light">
             <div class="d-flex justify-content-between">
@@ -338,13 +338,17 @@
                     >
                 </div>
                 <div>
-                    <button>Toutes</button>
-                    <button>En cours</button>
-                    <button>En retard</button>
-                    <button>Terminées</button>
+                    <button class="btn btn-primary rounded-5 me-2 fw-semibold"
+                            data-action="live#action" data-live-action-param="resetFilters">Toutes</button>
+                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold">En cours</button>
+                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold"
+                            data-action="live#action" data-live-action-param="getOverdueTasks">
+                        En retard
+                    </button>
+                    <button class="btn btn-outline-secondary rounded-5 me-2 fw-semibold">Terminées</button>
                 </div>
-                <div class="my-3">
-                    x tâches à faire
+                <div class="my-3 fw-semibold">
+                    {{ this.numberOfNotCompletedTasks }} tâches à faire
                 </div>
                 <div>
                     {# loop for cards #}
