@@ -22,7 +22,7 @@
 
     <body>
         <header>
-            {{ component('UserBar') }}
+            {% include 'components/_user_bar.html.twig' %}
         </header>
         {% block body %}{% endblock %}
     </body>
