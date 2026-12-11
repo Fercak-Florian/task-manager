@@ -144,14 +144,9 @@
                 <div class="my-3 fw-semibold">
                     {{ this.numberOfNotCompletedTasks }} tâches à faire
                 </div>
-                <div>
-                    {# loop for cards #}
-                    {% for currentTask in this.tasksByCriteria %}
-                        {{ component('Card', { task: currentTask }) }}
-                    {% else %}
-                        <p>Aucune tâche</p>
-                    {% endfor %}
-                </div>
+                {% include 'components/task_list/mobile/_task_list.html.twig' with {
+                    tasksByCriteria: this.tasksByCriteria
+                } only %}
             </div>
         </div>
     </div>

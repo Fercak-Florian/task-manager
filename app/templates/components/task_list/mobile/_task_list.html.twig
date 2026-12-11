@@ -1,0 +1,9 @@
+<div>
+    {% for currentTask in tasksByCriteria %}
+        {% include 'components/task_list/mobile/_card.html.twig' with {
+            task: currentTask
+        } only %}
+    {% else %}
+        <p>Aucune tâche</p>
+    {% endfor %}
+</div>
