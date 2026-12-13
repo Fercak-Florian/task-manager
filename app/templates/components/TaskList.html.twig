@@ -43,25 +43,10 @@
     {# Affichage mobile #}
     <div class="d-lg-none container-fluid px-0">
         <div class="border rounded-4 p-3 bg-light">
-            <div class="d-flex justify-content-between">
-                <h4 class="fw-semibold">Mes tâches</h4>
-                <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}"
-                   class="btn btn-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         width="22"
-                         height="22"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <path d="M12 5v14"/>
-                        <path d="M5 12h14"/>
-                    </svg>
-                </a>
-            </div>
+            {% include 'components/task_list/mobile/_task_list_header.html.twig' with {
+                keyWord: keyWord,
+                sortMode: sortMode.value
+            } only %}
             <div class="mx-3">
                 {% include 'components/task_list/mobile/_search_bar.html.twig' %}
                 {% include 'components/task_list/mobile/_filters.html.twig' %}
