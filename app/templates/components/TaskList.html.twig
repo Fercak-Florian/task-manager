@@ -1,7 +1,7 @@
 <div{{ attributes }}>
     {# Affichage laptop   #}
     <div class="container d-none d-lg-block">
-        <h1>Liste des taches</h1>
+        {% include 'components/task_list/desktop/_header.html.twig' %}
         {# Affichage des erreurs flash #}
         {% include 'components/_notifications.html.twig' %}
         {% include 'components/task_list/desktop/_filters.html.twig' %}
@@ -37,13 +37,11 @@
                 completedTasks: this.completedTasks
             } %}
         </div>
-
-        <a href="{{ path('app_task_new', {'keyWord': keyWord, 'sortMode': sortMode.value}) }}">Nouvelle tache</a>
     </div>
     {# Affichage mobile #}
     <div class="d-lg-none container-fluid px-0">
         <div class="border rounded-4 p-3 bg-light">
-            {% include 'components/task_list/mobile/_task_list_header.html.twig' with {
+            {% include 'components/task_list/mobile/_header.html.twig' with {
                 keyWord: keyWord,
                 sortMode: sortMode.value
             } only %}
