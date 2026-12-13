@@ -50,9 +50,9 @@
             <div class="mx-3">
                 {% include 'components/task_list/mobile/_search_bar.html.twig' %}
                 {% include 'components/task_list/mobile/_filters.html.twig' %}
-                <div class="my-3 fw-semibold">
-                    {{ this.numberOfNotCompletedTasks }} tâches à faire
-                </div>
+                {% include 'components/task_list/mobile/_summary.html.twig' with {
+                    numberOfNotCompletedTasks: this.numberOfNotCompletedTasks
+                } %}
                 {% include 'components/task_list/mobile/_task_list.html.twig' with {
                     tasksByCriteria: this.tasksByCriteria
                 } only %}
