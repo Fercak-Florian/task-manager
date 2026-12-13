@@ -1,0 +1,23 @@
+<div class="row g-3 align-items-center">
+    <div class="col-auto">
+        <label for="search-bar" class="col-form-label">Rechercher</label>
+    </div>
+    <div class="col-auto">
+        <input type="search" data-model="keyWord" id="search-bar" class="form-control">
+    </div>
+    <div class="col-auto">
+        <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            data-action="live#action"
+            data-live-action-param="resetFilters">
+            Effacer les filtres
+        </button>
+    </div>
+    <div class="form-check col-auto">
+        <input class="form-check-input" type="checkbox" value="" id="checkDefault" data-action="live#action" data-live-action-param="getOverdueTasks">
+        <label class="form-check-label" for="checkDefault">
+            Afficher les tâches en retard
+        </label>
+    </div>
+</div>
