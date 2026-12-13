@@ -4,8 +4,6 @@
         {% include 'components/task_list/desktop/_header.html.twig' %}
         {# Affichage des erreurs flash #}
         {% include 'components/_notifications.html.twig' %}
-        {% include 'components/task_list/desktop/_filters.html.twig' %}
-
         {# Short summary #}
         {% include 'components/task_list/desktop/_summary.html.twig' with {
             numberOfNotCompletedTasks: this.numberOfNotCompletedTasks,
@@ -13,6 +11,7 @@
             numberOfCompletedTasks: this.numberOfCompletedTasks,
             numberOfTasks: this.numberOfTasks,
         } only %}
+        {% include 'components/task_list/desktop/_filters.html.twig' %}
 
         {#   Not completed tasks #}
         {% include 'components/task_list/desktop/_table.html.twig' with {
