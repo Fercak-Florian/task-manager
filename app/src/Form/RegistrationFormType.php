@@ -78,7 +78,7 @@ class RegistrationFormType extends AbstractType
         $resolver->setDefaults([
             'data_class' => User::class,
             'attr' => [
-                'class' => 'row g-3 w-50 mt-3',
+                'class' => 'row g-3 col-12 col-md-6 mt-3',
             ]
         ]);
     }
