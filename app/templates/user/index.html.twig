@@ -28,8 +28,8 @@
                     <td>{{ user.password }}</td>
                     <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
                     <td>
-                        <a href="{{ path('app_user_show', {'id': user.id}) }}">Voir</a>
-                        <a href="{{ path('app_user_edit', {'id': user.id}) }}">Modifier</a>
+                        <a href="{{ path('app_admin_user_show', {'id': user.id}) }}">Voir</a>
+                        <a href="{{ path('app_admin_user_edit', {'id': user.id}) }}">Modifier</a>
                     </td>
                 </tr>
             {% else %}
@@ -40,6 +40,6 @@
             </tbody>
         </table>
 
-        <a href="{{ path('app_user_new') }}">Créer</a>
+        <a href="{{ path('app_admin_user_new') }}">Créer</a>
     </div>
 {% endblock %}
