@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Form;
+namespace App\Form\Admin;
 
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -27,7 +28,14 @@ class UserType extends AbstractType
             ->add('password', PasswordType::class , [
                 'label' => 'Mot de passe',
             ])
-//            ->add('roles')
+            ->add('roles', ChoiceType::class, [
+                'label' => 'Role',
+                'choices'  => [
+                    'Utilisateur' => 'ROLE_USER',
+                    'Administrateur' => 'ROLE_ADMIN',
+                ],
+                'multiple' => true,
+            ])
         ;
     }
 
