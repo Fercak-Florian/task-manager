@@ -52,7 +52,7 @@ RUN mkdir -p var/cache var/log public/assets \
 
 USER www-data
 
-RUN php bin/console asset-map:compile
+RUN TRUSTED_PROXIES=127.0.0.1 php bin/console asset-map:compile
 
 
 # ---------- Stage 3 : image PHP-FPM ----------
