@@ -21,7 +21,7 @@ RUN composer dump-autoload \
     --classmap-authoritative
 
 # Installation des dépendances ImportMap
-RUN php bin/console importmap:install --env=prod
+RUN TRUSTED_PROXIES=127.0.0.1 php bin/console importmap:install --env=prod
 
 
 # ---------- Stage 2 : base PHP avec assets compilés ----------
@@ -52,7 +52,7 @@ RUN mkdir -p var/cache var/log public/assets \
 
 USER www-data
 
-RUN php bin/console asset-map:compile
+RUN TRUSTED_PROXIES=127.0.0.1 php bin/console asset-map:compile
 
 
 # ---------- Stage 3 : image PHP-FPM ----------
