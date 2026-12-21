@@ -2,7 +2,6 @@
 
 namespace App\Twig\Components;
 
-use App\Entity\User;
 use App\Enum\TaskSortMode;
 use App\Service\TaskService;
 use App\Utils\TaskSearchCriteria;
@@ -33,52 +32,22 @@ final class TaskList extends AbstractController
 
     #[LiveAction]
     public function sortByCreatedAt(): void {
-        if ($this->sortMode === TaskSortMode::CREATED_ASC) {
-            $direction = 'desc';
-        } else {
-            $direction = 'asc';
-        }
-        $this->updateSortMode('created', $direction);
+        $this->sortMode = $this->taskService->sortByCreatedAt($this->sortMode);
     }
 
     #[LiveAction]
     public function sortByDeadline(): void {
-        if ($this->sortMode === TaskSortMode::DEADLINE_ASC) {
-            $direction = 'desc';
-        } else {
-            $direction = 'asc';
-        }
-        $this->updateSortMode('deadline', $direction);
+        $this->sortMode = $this->taskService->sortByDeadline($this->sortMode);
     }
 
     #[LiveAction]
     public function sortByPriority(): void {
-        if ($this->sortMode === TaskSortMode::PRIORITY_ASC) {
-            $direction = 'desc';
-        } else {
-            $direction = 'asc';
-        }
-        $this->updateSortMode('priority', $direction);
+        $this->sortMode = $this->taskService->sortByPriority($this->sortMode);
     }
 
     #[LiveAction]
     public function getOverdueTasks(): void {
-        if ($this->isLate) {
-            $this->isLate = false;
-        } else {
-            $this->isLate = true;
-        }
-    }
-
-    private function updateSortMode(string $criteriaName, string $direction): void {
-        match ($criteriaName.'_'.$direction) {
-            'created_asc' => $this->sortMode = TaskSortMode::CREATED_ASC,
-            'created_desc' => $this->sortMode = TaskSortMode::CREATED_DESC,
-            'deadline_asc' => $this->sortMode = TaskSortMode::DEADLINE_ASC,
-            'deadline_desc' => $this->sortMode = TaskSortMode::DEADLINE_DESC,
-            'priority_asc' => $this->sortMode = TaskSortMode::PRIORITY_ASC,
-            'priority_desc' => $this->sortMode = TaskSortMode::PRIORITY_DESC,
-        };
+        $this->isLate = $this->taskService->getOverdueTasks($this->isLate);
     }
 
     #[LiveAction]
@@ -125,14 +94,5 @@ final class TaskList extends AbstractController
     public function getNumberOfTasks(): int
     {
         return $this->taskService->getNumberOfTasks();
-    }
-
-    private function getAuthenticatedUser(): User {
-        $currentUser = $this->security->getUser();
-        if (!$currentUser instanceof User) {
-//            throw new AccessDeniedException('Utilisateur non authentifié.');
-            $this->addFlash('error', 'Veuillez-vous authentifier');
-        }
-        return $currentUser;
     }
 }

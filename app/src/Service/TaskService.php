@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\Task;
 use App\Entity\User;
+use App\Enum\TaskSortMode;
 use App\Repository\TaskRepository;
 use App\Utils\TaskSearchCriteria;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,6 +23,53 @@ class TaskService
     public function getTasksByCriteria(TaskSearchCriteria $taskSearchCriteria): array {
         $currentUser = $this->getAuthenticatedUser();
         return $this->taskRepository->findByCriteria($taskSearchCriteria, $currentUser);
+    }
+
+    public function sortByCreatedAt($sortMode): TaskSortMode {
+        if ($sortMode === TaskSortMode::CREATED_ASC) {
+            $direction = 'desc';
+        } else {
+            $direction = 'asc';
+        }
+        return $this->updateSortMode('created', $direction);
+    }
+
+    public function sortByDeadline($sortMode): TaskSortMode {
+        if ($sortMode === TaskSortMode::DEADLINE_ASC) {
+            $direction = 'desc';
+        } else {
+            $direction = 'asc';
+        }
+        return $this->updateSortMode('deadline', $direction);
+    }
+
+    public function sortByPriority($sortMode): TaskSortMode {
+        if ($sortMode === TaskSortMode::PRIORITY_ASC) {
+            $direction = 'desc';
+        } else {
+            $direction = 'asc';
+        }
+        return $this->updateSortMode('priority', $direction);
+    }
+
+    public function getOverdueTasks(bool $isLate): bool {
+        if ($isLate) {
+            $isLate = false;
+        } else {
+            $isLate = true;
+        }
+        return $isLate;
+    }
+
+    private function updateSortMode(string $criteriaName, string $direction): TaskSortMode {
+        return match ($criteriaName.'_'.$direction) {
+            'created_asc' => TaskSortMode::CREATED_ASC,
+            'created_desc' => TaskSortMode::CREATED_DESC,
+            'deadline_asc' => TaskSortMode::DEADLINE_ASC,
+            'deadline_desc' => TaskSortMode::DEADLINE_DESC,
+            'priority_asc' => TaskSortMode::PRIORITY_ASC,
+            'priority_desc' => TaskSortMode::PRIORITY_DESC,
+        };
     }
 
     public function getCompletedTasks(): array
