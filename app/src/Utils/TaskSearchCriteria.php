@@ -2,6 +2,7 @@
 
 namespace App\Utils;
 
+use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskSortMode;
 
 class TaskSearchCriteria
@@ -9,6 +10,7 @@ class TaskSearchCriteria
     private string $keyWord;
     private TaskSortMode $sortMode;
     private bool $isCompleted = false;
+    private TaskCompletionStatus $completionStatus;
     private bool $isLate;
 
     /**
