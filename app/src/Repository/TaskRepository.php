@@ -6,7 +6,7 @@ use App\Entity\Task;
 use App\Entity\User;
 use App\Enum\TaskPriority;
 use App\Enum\TaskSortMode;
-use App\Utils\TaskSearchCriteria;
+use App\Search\TaskSearchCriteria;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -27,7 +27,7 @@ class TaskRepository extends ServiceEntityRepository
     public function findByCriteria(TaskSearchCriteria $taskSearchCriteria, User $currentUser): array
     {
         $keyWord = '%' . $taskSearchCriteria->getKeyWord() . '%';
-        $isCompleted = $taskSearchCriteria->isCompleted();
+        $isCompleted = $taskSearchCriteria->getCompletion();
         $sortMode = $taskSearchCriteria->getSortMode();
         $isLate = $taskSearchCriteria->isLate();
 

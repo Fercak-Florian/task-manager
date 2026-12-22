@@ -4,8 +4,8 @@ namespace App\Twig\Components;
 
 use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskSortMode;
+use App\Search\TaskSearchCriteria;
 use App\Service\TaskService;
-use App\Utils\TaskSearchCriteria;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
@@ -61,7 +61,12 @@ final class TaskList extends AbstractController
 
     public function getTasksByCriteria(): array
     {
-        $taskSearchCriteria = new TaskSearchCriteria($this->keyWord, $this->sortMode, false, $this->isLate);
+        $taskSearchCriteria = new TaskSearchCriteria(
+            $this->keyWord,
+            $this->sortMode,
+            TaskCompletionStatus::NOT_COMPLETED,
+            $this->isLate
+        );
         return $this->taskService->getTasksByCriteria($taskSearchCriteria);
     }
 

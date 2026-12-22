@@ -6,11 +6,10 @@ use App\Entity\Task;
 use App\Entity\User;
 use App\Enum\TaskSortMode;
 use App\Repository\TaskRepository;
-use App\Utils\TaskSearchCriteria;
+use App\Search\TaskSearchCriteria;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use function PHPUnit\Framework\throwException;
 
 class TaskService
 {
