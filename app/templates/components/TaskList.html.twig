@@ -6,10 +6,10 @@
         {% include 'components/_notifications.html.twig' %}
         {# Short summary #}
         {% include 'components/task_list/desktop/_summary.html.twig' with {
-            numberOfNotCompletedTasks: this.numberOfNotCompletedTasks,
+            numberOfNotCompletedTasks: this.countNumberOfTasks('not_completed'),
             numberOfOverdueTasks: this.numberOfOverdueTasks,
-            numberOfCompletedTasks: this.numberOfCompletedTasks,
-            numberOfTasks: this.numberOfTasks,
+            numberOfCompletedTasks: this.countNumberOfTasks('completed'),
+            numberOfTasks: this.countNumberOfTasks('all'),
         } only %}
         {% include 'components/task_list/desktop/_filters.html.twig' %}
 
@@ -48,7 +48,7 @@
                 {% include 'components/task_list/mobile/_search_bar.html.twig' %}
                 {% include 'components/task_list/mobile/_filters.html.twig' %}
                 {% include 'components/task_list/mobile/_summary.html.twig' with {
-                    numberOfNotCompletedTasks: this.numberOfNotCompletedTasks
+                    numberOfNotCompletedTasks: this.countNumberOfTasks('not_completed')
                 } %}
                 {% include 'components/task_list/mobile/_task_list.html.twig' with {
                     tasksByCriteria: this.tasksByCriteria

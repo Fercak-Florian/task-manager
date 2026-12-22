@@ -25,7 +25,7 @@ class TaskService
         return $this->taskRepository->findByCriteria($taskSearchCriteria, $currentUser);
     }
 
-    public function sortByCreatedAt($sortMode): TaskSortMode {
+    public function sortByCreatedAt(TaskSortMode $sortMode): TaskSortMode {
         if ($sortMode === TaskSortMode::CREATED_ASC) {
             $direction = 'desc';
         } else {
@@ -34,7 +34,7 @@ class TaskService
         return $this->updateSortMode('created', $direction);
     }
 
-    public function sortByDeadline($sortMode): TaskSortMode {
+    public function sortByDeadline(TaskSortMode $sortMode): TaskSortMode {
         if ($sortMode === TaskSortMode::DEADLINE_ASC) {
             $direction = 'desc';
         } else {
@@ -43,7 +43,7 @@ class TaskService
         return $this->updateSortMode('deadline', $direction);
     }
 
-    public function sortByPriority($sortMode): TaskSortMode {
+    public function sortByPriority(TaskSortMode $sortMode): TaskSortMode {
         if ($sortMode === TaskSortMode::PRIORITY_ASC) {
             $direction = 'desc';
         } else {

@@ -2,6 +2,7 @@
 
 namespace App\Twig\Components;
 
+use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskSortMode;
 use App\Service\TaskService;
 use App\Utils\TaskSearchCriteria;
@@ -76,23 +77,17 @@ final class TaskList extends AbstractController
         $this->addFlash('success', $task->isCompleted() ? 'Tâche complétée !' : 'Tâche rouverte.');
     }
 
-    public function getNumberOfCompletedTasks(): int
-    {
-        return $this->taskService->getNumberOfCompletedTasks();
-    }
-
-    public function getNumberOfNotCompletedTasks(): int
-    {
-        return $this->taskService->getNumberOfNotCompletedTasks();
+    public function countNumberOfTasks(string $taskCompletionStatus): int {
+        return match ($taskCompletionStatus) {
+            TaskCompletionStatus::ALL->value => $this->taskService->getNumberOfTasks(),
+            TaskCompletionStatus::COMPLETED->value => $this->taskService->getNumberOfCompletedTasks(),
+            TaskCompletionStatus::NOT_COMPLETED->value => $this->taskService->getNumberOfNotCompletedTasks(),
+            default => throw new \InvalidArgumentException('Statut de tâche invalide.'),
+        };
     }
 
     public function getNumberOfOverdueTasks (): int
     {
         return $this->taskService->getNumberOfOverdueTasks();
-    }
-
-    public function getNumberOfTasks(): int
-    {
-        return $this->taskService->getNumberOfTasks();
     }
 }
