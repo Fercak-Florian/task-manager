@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Task;
 use App\Entity\User;
+use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskPriority;
 use App\Enum\TaskSortMode;
 use App\Search\TaskSearchCriteria;
@@ -27,13 +28,21 @@ class TaskRepository extends ServiceEntityRepository
     public function findByCriteria(TaskSearchCriteria $taskSearchCriteria, User $currentUser): array
     {
         $keyWord = '%' . $taskSearchCriteria->getKeyWord() . '%';
-        $isCompleted = $taskSearchCriteria->getCompletion();
+        $completionStatus = $taskSearchCriteria->getCompletion();
         $sortMode = $taskSearchCriteria->getSortMode();
         $isLate = $taskSearchCriteria->isLate();
 
-        if ($isLate) {
-            $isCompleted = false;
+        if ($completionStatus === TaskCompletionStatus::ALL) {
+            return $this->createQueryBuilder('t')
+                ->andWhere('t.user = :user')
+                ->setParameter('user', $currentUser)
+                ->getQuery()
+                ->getResult();
         }
+
+//        if ($isLate) {
+//            $completionStatus = false;
+//        }
 
         $qb = $this->createQueryBuilder('t')
             ->andWhere('t.title LIKE :val')
@@ -41,7 +50,7 @@ class TaskRepository extends ServiceEntityRepository
             ->andWhere('t.completed = :completed')
             ->setParameter('val', $keyWord)
             ->setParameter('user', $currentUser)
-            ->setParameter('completed', $isCompleted);
+            ->setParameter('completed', $completionStatus);
 
 
         if ($isLate) {
@@ -78,6 +87,7 @@ class TaskRepository extends ServiceEntityRepository
             $qb->orderBy('t.'.$sortMode->getField(), $sortMode->getDirection());
         }
     }
+
     public function findUserCompletedTasks(User $currentUser): array {
         return $this->createQueryBuilder('t')
             ->andWhere('t.user = :user')

@@ -5,14 +5,7 @@ namespace App\Search;
 use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskSortMode;
 
-readonly class TaskSearchCriteria
-{
-//    private string $keyWord;
-//    private TaskSortMode $sortMode;
-//    private bool $isCompleted = false;
-//    private TaskCompletionStatus $taskCompletionStatus;
-//    private bool $isLate;
-
+readonly class TaskSearchCriteria {
     /**
      * @param string $keyWord
      * @param TaskSortMode $sortMode
