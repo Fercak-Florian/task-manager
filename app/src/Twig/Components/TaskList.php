@@ -24,11 +24,35 @@ final class TaskList extends AbstractController
     #[LiveProp(writable: false, url: true)]
     public TaskSortMode $sortMode = TaskSortMode::CREATED_ASC;
 
+    #[LiveProp(writable: false, url: true)]
+    public TaskCompletionStatus $taskCompletionStatus = TaskCompletionStatus::NOT_COMPLETED;
+
     #[LiveProp(writable: true, url: true)]
-    public bool $isLate = false;
+    public bool $isOverdue = false;
 
     public function __construct(private TaskService $taskService)
     {
+    }
+
+    #[LiveAction]
+    public function getAllTasks(): void {
+        $this->taskCompletionStatus = TaskCompletionStatus::ALL;
+        $this->isOverdue = false;
+        /*Amelioration ?*/
+    }
+
+    // RENVOIE LES TACHES COMPLETES POUR AFFICHAGE DESKTOP
+    public function getCompletedTasks(): array
+    {
+//        $this->taskCompletionStatus = TaskCompletionStatus::COMPLETED;
+        return $this->taskService->getCompletedTasks();
+    }
+
+    #[LiveAction]
+    public function getNotCompletedTasks(): void
+    {
+//        return $this->taskService->getCompletedTasks();
+        $this->taskCompletionStatus = TaskCompletionStatus::NOT_COMPLETED;
     }
 
     #[LiveAction]
@@ -48,7 +72,7 @@ final class TaskList extends AbstractController
 
     #[LiveAction]
     public function getOverdueTasks(): void {
-        $this->isLate = $this->taskService->getOverdueTasks($this->isLate);
+        $this->isOverdue = $this->taskService->getOverdueTasks($this->isOverdue);
     }
 
     #[LiveAction]
@@ -56,7 +80,7 @@ final class TaskList extends AbstractController
     {
         $this->keyWord = '';
         $this->sortMode = TaskSortMode::CREATED_ASC;
-        $this->isLate = false;
+        $this->isOverdue = false;
     }
 
     public function getTasksByCriteria(): array
@@ -64,15 +88,10 @@ final class TaskList extends AbstractController
         $taskSearchCriteria = new TaskSearchCriteria(
             $this->keyWord,
             $this->sortMode,
-            TaskCompletionStatus::NOT_COMPLETED,
-            $this->isLate
+            $this->taskCompletionStatus,
+            $this->isOverdue
         );
         return $this->taskService->getTasksByCriteria($taskSearchCriteria);
-    }
-
-    public function getCompletedTasks(): array
-    {
-        return $this->taskService->getCompletedTasks();
     }
 
     #[LiveAction]

@@ -21,7 +21,7 @@ readonly class TaskSearchCriteria {
     {
 
         if (($completionStatus === TaskCompletionStatus::COMPLETED) && $isLate) {
-            throw new \InvalidArgumentException('règle métier non prise en compte.');
+//            throw new \InvalidArgumentException('règle métier non prise en compte.');
         }
     }
 

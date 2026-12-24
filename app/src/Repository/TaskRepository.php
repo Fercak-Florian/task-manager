@@ -27,37 +27,40 @@ class TaskRepository extends ServiceEntityRepository
      */
     public function findByCriteria(TaskSearchCriteria $taskSearchCriteria, User $currentUser): array
     {
-        $keyWord = '%' . $taskSearchCriteria->getKeyWord() . '%';
+        $keyword = $taskSearchCriteria->getKeyword();
         $completionStatus = $taskSearchCriteria->getCompletion();
         $sortMode = $taskSearchCriteria->getSortMode();
         $isLate = $taskSearchCriteria->isLate();
 
-        if ($completionStatus === TaskCompletionStatus::ALL) {
-            return $this->createQueryBuilder('t')
-                ->andWhere('t.user = :user')
-                ->setParameter('user', $currentUser)
-                ->getQuery()
-                ->getResult();
+        $qb = $this->createQueryBuilder('t')
+            ->andWhere('t.user = :user')
+            ->setParameter('user', $currentUser);
+
+        if ($keyword !== '') {
+            $keyWordWithWildCards = '%' . $taskSearchCriteria->getKeyWord() . '%';
+            $qb->andWhere('t.title LIKE :keyWord')
+                ->setParameter('keyWord', $keyWordWithWildCards);
         }
 
-//        if ($isLate) {
-//            $completionStatus = false;
-//        }
+        switch ($completionStatus) {
+            case TaskCompletionStatus::ALL:
+                break;
 
-        $qb = $this->createQueryBuilder('t')
-            ->andWhere('t.title LIKE :val')
-            ->andWhere('t.user = :user')
-            ->andWhere('t.completed = :completed')
-            ->setParameter('val', $keyWord)
-            ->setParameter('user', $currentUser)
-            ->setParameter('completed', $completionStatus);
+            case TaskCompletionStatus::COMPLETED:
+                $qb->andWhere('t.completed = true');
+                break;
 
+            case TaskCompletionStatus::NOT_COMPLETED:
+                $qb->andWhere('t.completed = false');
+                break;
+        }
 
         if ($isLate) {
             $today = new \DateTimeImmutable()->setTime(0,0,0);
             $qb->setParameter('today', $today)
                 ->andWhere('t.deadline IS NOT NULL')
-                ->andWhere('t.deadline < :today');
+                ->andWhere('t.deadline < :today')
+                ->andWhere('t.completed = false');
         }
 
         $this->applySorting($qb, $sortMode);
@@ -77,12 +80,13 @@ class TaskRepository extends ServiceEntityRepository
             WHEN t.priority = :normal THEN 2
             WHEN t.priority = :low THEN 3
             ELSE 4
-        END AS HIDDEN priorityOrder
-    ")
+            END AS HIDDEN priorityOrder
+            ")
                 ->setParameter('high', TaskPriority::HIGH->value)
                 ->setParameter('normal', TaskPriority::NORMAL->value)
                 ->setParameter('low', TaskPriority::LOW->value)
-                ->orderBy('priorityOrder', $sortMode->getDirection());
+                ->orderBy('priorityOrder', $sortMode->getDirection()
+            );
         } else {
             $qb->orderBy('t.'.$sortMode->getField(), $sortMode->getDirection());
         }

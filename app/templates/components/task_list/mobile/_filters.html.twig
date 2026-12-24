@@ -4,13 +4,15 @@
             <button
                 class="btn btn-outline-primary rounded-5 fw-semibold w-75"
                 data-action="live#action"
-                data-live-action-param="resetFilters">
+                data-live-action-param="getAllTasks">
                 Toutes
             </button>
         </div>
         <div class="col">
             <button
-                class="btn btn-outline-secondary rounded-5 fw-semibold w-75">
+                class="btn btn-outline-secondary rounded-5 fw-semibold w-75"
+                data-action="live#action"
+                data-live-action-param="getNotCompletedTasks">
                 En cours
             </button>
         </div>
@@ -23,9 +25,12 @@
             </button>
         </div>
         <div class="col">
-            <button class="btn btn-outline-success rounded-5 fw-semibold w-75">
-                Terminées
-            </button>
+{#            <button#}
+{#                class="btn btn-outline-success rounded-5 fw-semibold w-75"#}
+{#                data-action="live#action"#}
+{#                data-live-action-param="getCompletedTasks">#}
+{#                Terminées#}
+{#            </button>#}
         </div>
     </div>
 </div>
