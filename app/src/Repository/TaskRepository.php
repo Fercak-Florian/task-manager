@@ -4,9 +4,10 @@ namespace App\Repository;
 
 use App\Entity\Task;
 use App\Entity\User;
+use App\Enum\TaskCompletionStatus;
 use App\Enum\TaskPriority;
 use App\Enum\TaskSortMode;
-use App\Utils\TaskSearchCriteria;
+use App\Search\TaskSearchCriteria;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -26,29 +27,40 @@ class TaskRepository extends ServiceEntityRepository
      */
     public function findByCriteria(TaskSearchCriteria $taskSearchCriteria, User $currentUser): array
     {
-        $keyWord = '%' . $taskSearchCriteria->getKeyWord() . '%';
-        $isCompleted = $taskSearchCriteria->isCompleted();
+        $keyword = $taskSearchCriteria->getKeyword();
+        $completionStatus = $taskSearchCriteria->getCompletion();
         $sortMode = $taskSearchCriteria->getSortMode();
         $isLate = $taskSearchCriteria->isLate();
 
-        if ($isLate) {
-            $isCompleted = false;
+        $qb = $this->createQueryBuilder('t')
+            ->andWhere('t.user = :user')
+            ->setParameter('user', $currentUser);
+
+        if ($keyword !== '') {
+            $keyWordWithWildCards = '%' . $taskSearchCriteria->getKeyWord() . '%';
+            $qb->andWhere('t.title LIKE :keyWord')
+                ->setParameter('keyWord', $keyWordWithWildCards);
         }
 
-        $qb = $this->createQueryBuilder('t')
-            ->andWhere('t.title LIKE :val')
-            ->andWhere('t.user = :user')
-            ->andWhere('t.completed = :completed')
-            ->setParameter('val', $keyWord)
-            ->setParameter('user', $currentUser)
-            ->setParameter('completed', $isCompleted);
+        switch ($completionStatus) {
+            case TaskCompletionStatus::ALL:
+                break;
 
+            case TaskCompletionStatus::COMPLETED:
+                $qb->andWhere('t.completed = true');
+                break;
+
+            case TaskCompletionStatus::NOT_COMPLETED:
+                $qb->andWhere('t.completed = false');
+                break;
+        }
 
         if ($isLate) {
             $today = new \DateTimeImmutable()->setTime(0,0,0);
             $qb->setParameter('today', $today)
                 ->andWhere('t.deadline IS NOT NULL')
-                ->andWhere('t.deadline < :today');
+                ->andWhere('t.deadline < :today')
+                ->andWhere('t.completed = false');
         }
 
         $this->applySorting($qb, $sortMode);
@@ -68,16 +80,18 @@ class TaskRepository extends ServiceEntityRepository
             WHEN t.priority = :normal THEN 2
             WHEN t.priority = :low THEN 3
             ELSE 4
-        END AS HIDDEN priorityOrder
-    ")
+            END AS HIDDEN priorityOrder
+            ")
                 ->setParameter('high', TaskPriority::HIGH->value)
                 ->setParameter('normal', TaskPriority::NORMAL->value)
                 ->setParameter('low', TaskPriority::LOW->value)
-                ->orderBy('priorityOrder', $sortMode->getDirection());
+                ->orderBy('priorityOrder', $sortMode->getDirection()
+            );
         } else {
             $qb->orderBy('t.'.$sortMode->getField(), $sortMode->getDirection());
         }
     }
+
     public function findUserCompletedTasks(User $currentUser): array {
         return $this->createQueryBuilder('t')
             ->andWhere('t.user = :user')
