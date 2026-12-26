@@ -2,17 +2,9 @@
     <div class="row row-cols-2 gy-3">
         <div class="col">
             <button
-                class="btn btn-outline-primary rounded-5 fw-semibold w-75"
-                data-action="live#action"
-                data-live-action-param="getAllTasks">
-                Toutes
-            </button>
-        </div>
-        <div class="col">
-            <button
                 class="btn btn-outline-secondary rounded-5 fw-semibold w-75"
                 data-action="live#action"
-                data-live-action-param="getNotCompletedTasks">
+                data-live-action-param="showNotCompletedTasks">
                 En cours
             </button>
         </div>
@@ -20,17 +12,17 @@
             <button
                 class="btn btn-outline-danger rounded-5 fw-semibold w-75"
                 data-action="live#action"
-                data-live-action-param="getOverdueTasks">
+                data-live-action-param="showOverdueTasks">
                 En retard
             </button>
         </div>
         <div class="col">
-{#            <button#}
-{#                class="btn btn-outline-success rounded-5 fw-semibold w-75"#}
-{#                data-action="live#action"#}
-{#                data-live-action-param="getCompletedTasks">#}
-{#                Terminées#}
-{#            </button>#}
+            <button
+                class="btn btn-outline-success rounded-5 fw-semibold w-75"
+                data-action="live#action"
+                data-live-action-param="showCompletedTasks">
+                Terminées
+            </button>
         </div>
     </div>
 </div>

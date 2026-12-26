@@ -51,7 +51,7 @@
                     numberOfNotCompletedTasks: this.countNumberOfTasks('not_completed')
                 } %}
                 {% include 'components/task_list/mobile/_task_list.html.twig' with {
-                    tasksByCriteria: this.tasksByCriteria
+                    tasksByCriteria: this.getTasksByCriteria
                 } only %}
             </div>
         </div>
