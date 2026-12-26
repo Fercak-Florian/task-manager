@@ -34,25 +34,29 @@ final class TaskList extends AbstractController
     {
     }
 
-    #[LiveAction]
-    public function getAllTasks(): void {
-        $this->taskCompletionStatus = TaskCompletionStatus::ALL;
-        $this->isOverdue = false;
-        /*Amelioration ?*/
-    }
-
-    // RENVOIE LES TACHES COMPLETES POUR AFFICHAGE DESKTOP
-    public function getCompletedTasks(): array
-    {
-//        $this->taskCompletionStatus = TaskCompletionStatus::COMPLETED;
+    // Renvoi les tâches complétées uniquement pour l'affichage desktop
+    public function getCompletedTasks(): array {
         return $this->taskService->getCompletedTasks();
     }
 
     #[LiveAction]
-    public function getNotCompletedTasks(): void
+    public function showCompletedTasks(): void
     {
-//        return $this->taskService->getCompletedTasks();
+        $this->isOverdue = false;
+        $this->taskCompletionStatus = TaskCompletionStatus::COMPLETED;
+    }
+
+    #[LiveAction]
+    public function showNotCompletedTasks(): void
+    {
+        $this->isOverdue = false;
         $this->taskCompletionStatus = TaskCompletionStatus::NOT_COMPLETED;
+    }
+
+    #[LiveAction]
+    public function showOverdueTasks(): void {
+        $this->taskCompletionStatus = TaskCompletionStatus::NOT_COMPLETED;
+        $this->isOverdue = true;
     }
 
     #[LiveAction]
@@ -71,11 +75,6 @@ final class TaskList extends AbstractController
     }
 
     #[LiveAction]
-    public function getOverdueTasks(): void {
-        $this->isOverdue = $this->taskService->getOverdueTasks($this->isOverdue);
-    }
-
-    #[LiveAction]
     public function resetFilters(): void
     {
         $this->keyWord = '';
@@ -91,6 +90,7 @@ final class TaskList extends AbstractController
             $this->taskCompletionStatus,
             $this->isOverdue
         );
+        $result = $this->taskService->getTasksByCriteria($taskSearchCriteria);
         return $this->taskService->getTasksByCriteria($taskSearchCriteria);
     }
 

@@ -22,7 +22,11 @@
                     Si tâche en retard -> afficher "en retard" en rouge
                     Si tâche en avance -> afficher "a venir" en vert
                 #}
-                en retard &middot {{ task.getDaysLate }} j
+                {% if task.getDaysLate > 0 %}
+                    {% if not task.isCompleted %}
+                        en retard &middot {{ task.getDaysLate }} j
+                    {% endif %}
+                {% endif %}
             </div>
         </div>
         <div class="d-flex justify-content-between">
