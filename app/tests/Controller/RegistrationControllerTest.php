@@ -21,6 +21,7 @@ class RegistrationControllerTest extends WebTestCase
             $this->assertResponseIsSuccessful();
             $this->assertSelectorTextContains( 'div.fs-6','Déjà inscrit ?');
             $this->assertSelectorTextContains( 'div.fs-6','Me connecter');
+            $this->assertSelectorTextContains( 'button.btn.btn-primary',"S'inscrire");
         }
     }
 }

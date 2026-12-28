@@ -21,7 +21,6 @@ class HomeControllerTest extends WebTestCase
 
         // 3. ASSERT
         // Validate a successful response and some content
-        $this->assertResponseRedirects($expectedUrl);
-//        $this->assertSelectorTextContains('h1', 'Hello World');
+        $this->assertResponseRedirects($expectedUrl, 302);
     }
 }

@@ -27,6 +27,6 @@ class SecurityController extends AbstractController
     #[Route(path: '/logout', name: 'app_logout')]
     public function logout(): Response
     {
-        return $this->render('login/login.html.twig');
+        throw new \LogicException('This method can be blank - intercepted by the logout key on the firewall.');
     }
 }
