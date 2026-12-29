@@ -35,6 +35,28 @@ class Task
     #[ORM\Column(length: 12, nullable: false)]
     private TaskPriority $priority = TaskPriority::LOW;
 
+    /**
+     * @param int|null $id
+     * @param string|null $title
+     * @param User|null $user
+     * @param \DateTimeImmutable|null $createdAt
+     * @param string|null $details
+     * @param \DateTime|null $deadline
+     * @param bool $completed
+     * @param TaskPriority $priority
+     */
+    public function __construct(?int $id, ?string $title, ?User $user, ?\DateTimeImmutable $createdAt, ?string $details, ?\DateTime $deadline, bool $completed, TaskPriority $priority)
+    {
+        $this->id = $id;
+        $this->title = $title;
+        $this->user = $user;
+        $this->createdAt = $createdAt;
+        $this->details = $details;
+        $this->deadline = $deadline;
+        $this->completed = $completed;
+        $this->priority = $priority;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

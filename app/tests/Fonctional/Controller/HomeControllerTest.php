@@ -1,5 +1,5 @@
 <?php
-namespace App\Tests\Controller;
+namespace App\Tests\Fonctional\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
