@@ -9,16 +9,15 @@ use App\Repository\TaskRepository;
 use App\Search\TaskSearchCriteria;
 use App\Service\TaskService;
 use Doctrine\ORM\EntityManagerInterface;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 
 class TaskServiceTest extends TestCase
 {
-    private TaskRepository&MockObject $taskRepositoryMockObject;
-//    private EntityManagerInterface&Stub $entityManagerStub;
     private TaskService $taskService;
-    private $securityStub;
+    private Security $securityStub;
+    private EntityManagerInterface&Stub $entityManagerStub;
     private User $user;
     private Task $task;
 
@@ -37,30 +36,37 @@ class TaskServiceTest extends TestCase
         );
 
         $this->securityStub = $this->createStub(Security::class);
-        $this->taskRepositoryMockObject = $this->createMock(TaskRepository::class);
-        $entityManagerStub = $this->createStub(EntityManagerInterface::class);
+        $taskRepositoryStub = $this->createStub(TaskRepository::class);
+        $this->entityManagerStub = $this->createStub(EntityManagerInterface::class);
 
         $this->securityStub
             ->method('getUser')
             ->willReturn($this->user);
 
         $this->taskService = new TaskService(
-            $this->taskRepositoryMockObject,
+            $taskRepositoryStub,
             $this->securityStub,
-            $entityManagerStub
+            $this->entityManagerStub
         );
     }
     public function testGetTasksByCriteria(): void {
         // 1. ARRANGE
         $tasks = [$this->task];
         $tasksSearchCriteria = new TaskSearchCriteria();
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('findByCriteria')
             ->with($tasksSearchCriteria, $this->user)
             ->willReturn($tasks);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getTasksByCriteria($tasksSearchCriteria);
+        $result = $taskService->getTasksByCriteria($tasksSearchCriteria);
         // 3. ASSERT
         $this->assertEquals($tasks, $result);
     }
@@ -122,13 +128,20 @@ class TaskServiceTest extends TestCase
     public function testGetCompletedTasks(): void {
         // 1. ARRANGE
         $tasks = [$this->task];
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('findUserCompletedTasks')
             ->with($this->user)
             ->willReturn($tasks);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getCompletedTasks();
+        $result = $taskService->getCompletedTasks();
         // 3. ASSERT
         $this->assertEquals($tasks, $result);
     }
@@ -136,8 +149,8 @@ class TaskServiceTest extends TestCase
     public function testToggleCompletedStatusWithFalse(): void {
         // 1. ARRANGE
         $entityManagerMockObject = $this->createMock(EntityManagerInterface::class);
-
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('findOneByUserAndId')
             ->willReturn($this->task);
@@ -147,7 +160,7 @@ class TaskServiceTest extends TestCase
             ->method('flush');
 
         $taskService = new TaskService(
-            $this->taskRepositoryMockObject,
+            $taskRepositoryMockObject,
             $this->securityStub,
             $entityManagerMockObject
         );
@@ -160,48 +173,76 @@ class TaskServiceTest extends TestCase
 
     public function testGetNumberOfCompletedTasks(): void {
         // 1. ARRANGE
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('countUserCompletedTasks')
             ->willReturn(1);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getNumberOfCompletedTasks();
+        $result = $taskService->getNumberOfCompletedTasks();
         // 3. ASSERT
         $this->assertEquals(1, $result);
     }
 
     public function testGetNumberOfNotCompletedTasks(): void {
         // 1. ARRANGE
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('countUserNotCompletedTasks')
             ->willReturn(1);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getNumberOfNotCompletedTasks();
+        $result = $taskService->getNumberOfNotCompletedTasks();
         // 3. ASSERT
         $this->assertEquals(1, $result);
     }
 
     public function testGetNumberOfOverdueTasks(): void {
         // 1. ARRANGE
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('countUserOverdueTasks')
             ->willReturn(1);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getNumberOfOverdueTasks();
+        $result = $taskService->getNumberOfOverdueTasks();
         // 3. ASSERT
         $this->assertEquals(1, $result);
     }
 
     public function testGetNumberOfTasks(): void {
         // 1. ARRANGE
-        $this->taskRepositoryMockObject
+        $taskRepositoryMockObject = $this->createMock(TaskRepository::class);
+        $taskRepositoryMockObject
             ->expects($this->once())
             ->method('countUserTasks')
             ->willReturn(1);
+
+        $taskService = new TaskService(
+            $taskRepositoryMockObject,
+            $this->securityStub,
+            $this->entityManagerStub
+        );
         // 2. ACT
-        $result = $this->taskService->getNumberOfTasks();
+        $result = $taskService->getNumberOfTasks();
         // 3. ASSERT
         $this->assertEquals(1, $result);
     }

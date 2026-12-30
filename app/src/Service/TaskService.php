@@ -51,15 +51,6 @@ class TaskService
         return $this->updateSortMode('priority', $direction);
     }
 
-//    public function getOverdueTasks(bool $isLate): bool {
-//        if ($isLate) {
-//            $isLate = false;
-//        } else {
-//            $isLate = true;
-//        }
-//        return $isLate;
-//    }
-
     private function updateSortMode(string $criteriaName, string $direction): TaskSortMode {
         return match ($criteriaName.'_'.$direction) {
             'created_asc' => TaskSortMode::CREATED_ASC,
